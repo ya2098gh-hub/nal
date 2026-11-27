@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>نال | NAL</title>
+<script src="https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js" defer></script>
+<script>
+  window.OneSignalDeferred = window.OneSignalDeferred || [];
+  OneSignalDeferred.push(async function(OneSignal) {
+    await OneSignal.init({
+      appId: "ee26ca45-0fea-4e87-8d5f-1137ae7c9206",
+      allowLocalhostAsSecureOrigin: true,
+    });
+  });
+</script>
+<style>
+  *{margin:0;padding:0;box-sizing:border-box;font-family:system-ui}
+  body{background:#0f0f0f;color:#fff;text-align:center;padding:20px}
+  .logo{font-size:70px;font-weight:900;margin-top:40px;letter-spacing:5px}
+  .logo span{color:#c9a86a}
+  p{color:#aaa;margin:10px 0 30px}
+  .card{background:#1c1c1c;border:1px solid #2a2a2a;border-radius:20px;padding:25px;margin:15px auto;max-width:420px}
+  .points{font-size:60px;font-weight:900;color:#c9a86a}
+  button{width:100%;padding:15px;border:0;border-radius:14px;font-size:18px;font-weight:700;cursor:pointer;margin-top:12px}
+  .btn-gold{background:#c9a86a;color:#000}
+  .btn-white{background:#fff;color:#000}
+  .btn-dark{background:#333;color:#fff}
+  small{color:#777;display:block;margin-top:20px}
+</style>
+</head>
+<body>
+
+<div class="logo">نـال <span>NAL</span></div>
+<p>نظام الإشعارات والبوينت - نسخة تجريبية</p>
+
+<div class="card">
+  <div>نقاطك الحالية</div>
+  <div class="points" id="points">0</div>
+  <div id="msg">لسه مفيش نقاط، دوس وجرب</div>
+  <button class="btn-gold" onclick="addPoints()">+ اجمع 10 بوينت</button>
+  <button class="btn-white" onclick="redeem()">بدل 50 بوينت - قهوة مجاناً</button>
+</div>
+
+<div class="card">
+  <h3>الإشعارات</h3>
+  <p>فعل الإشعارات عشان يوصلك كل جديد من نال</p>
+  <button class="btn-dark" onclick="subscribe()">فعل الإشعارات</button>
+</div>
+
+<small>Demo للعميل - نال</small>
+
+<script>
+  let points = parseInt(localStorage.getItem('nal_points') || '0');
+  document.getElementById('points').innerText = points;
+  updateMsg();
+
+  function updateMsg(){
+    document.getElementById('msg').innerText = points >= 50 ? 'تقدر تبدل دلوقتي!' : 'جمع 50 بوينت وخد قهوة مجاناً';
+  }
+  function addPoints(){
+    points += 10;
+    localStorage.setItem('nal_points', points);
+    document.getElementById('points').innerText = points;
+    updateMsg();
+    alert('مبروك! كسبت 10 بوينت من نال');
+  }
+  function redeem(){
+    if(points >= 50){
+      points -= 50;
+      localStorage.setItem('nal_points', points);
+      document.getElementById('points').innerText = points;
+      updateMsg();
+      alert('تم! خد سكرين شوت ووريه للكاشير');
+    } else {
+      alert('لسه محتاج ' + (50-points) + ' بوينت');
+    }
+  }
+  async function subscribe(){
+    const OneSignal = window.OneSignal;
+    try{
+      await OneSignal.Slidedown.promptPush();
+      alert('تم تفعيل الإشعارات');
+    }catch(e){ alert('دوس Allow / سماح لما المتصفح يطلب'); }
+  }
+</script>
+</body>
+</html>
